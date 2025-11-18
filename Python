@@ -1,0 +1,39 @@
+DBUConfessionBot/
+│
+├── main.py       # This is your bot script
+├── requirements.txt  # List of Python packages
+└── README.md     # Optional, info about the bot
+from telegram.ext import Application, MessageHandler, filters
+from telegram import Update
+import logging
+
+BOT_TOKEN = "YOUR_NEW_GENERATED_TOKEN"  # <--- paste your new token here
+CHANNEL_ID = -1003258379804
+
+logging.basicConfig(level=logging.INFO)
+
+async def handle_message(update: Update, context):
+    if not update.message:
+        return
+
+    user_text = update.message.text
+
+    send_text = f"📩 *Anonymous Confession:*\n\n{user_text}"
+
+    await context.bot.send_message(
+        chat_id=CHANNEL_ID,
+        text=send_text,
+        parse_mode="Markdown"
+    )
+
+    await update.message.reply_text(
+        "Your confession has been posted anonymously ✔️"
+    )
+
+def main():
+    app = Application.builder().token(BOT_TOKEN).build()
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    app.run_polling()
+
+if name == "__main__":
+    main()
